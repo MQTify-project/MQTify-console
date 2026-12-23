@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 1. Light Mode Tokens — "Cobalt Technical" */
+:root {
+  color-scheme: light;
+
+  /* Core Brand & Accents */
+  --rgb-primary: 30 64 175;                 /* #1E40AF */
+  --rgb-primary-container: 29 78 216;       /* #1D4ED8 */
+  --rgb-on-primary: 255 255 255;            /* #FFFFFF */
+  --rgb-primary-fixed: 224 234 255;         /* #E0EAFF */
+  --rgb-on-primary-fixed: 29 78 216;        /* #1D4ED8 */
+  --rgb-primary-fixed-dim: 191 219 254;     /* #BFDBFE */
+  --focus: #1d4ed8;
+
+  /* Secondary & Tertiary */
+  --rgb-secondary: 71 85 105;               /* #475569 */
+  --rgb-secondary-container: 219 234 254;   /* #DBEAFE */
+  --rgb-tertiary: 3 105 161;                /* #0369A1 */
+  --rgb-tertiary-container: 186 230 253;    /* #BAE6FD */
+
+  /* Surfaces & Backgrounds */
+  --rgb-background: 241 245 255;            /* #F1F5FF */
+  --rgb-surface: 241 245 255;               /* #F1F5FF */
+  --rgb-surface-bright: 248 250 255;        /* #F8FAFF */
+  --rgb-surface-dim: 203 213 225;           /* #CBD5E1 */
+  --rgb-surface-container-lowest: 255 255 255;  /* #FFFFFF */
+  --rgb-surface-container-low: 241 245 255;     /* #F1F5FF */
+  --rgb-surface-container: 230 238 252;         /* #E6EEFC */
+  --rgb-surface-container-high: 219 234 254;    /* #DBEAFE */
+  --rgb-surface-container-highest: 203 213 225; /* #CBD5E1 */
+
+  /* Typography & Neutrals */
+  --rgb-on-surface: 15 23 42;               /* #0F172A */
+  --rgb-on-surface-variant: 71 85 105;      /* #475569 */
+  --rgb-outline: 71 85 105;                 /* #475569 */
+  --rgb-outline-variant: 148 163 184;       /* #94A3B8 */
+
+  /* Status & Feedback */
+  --rgb-error: 185 28 28;                   /* #B91C1C */
+  --rgb-error-container: 254 226 226;       /* #FEE2E2 */
+  --rgb-on-error: 255 255 255;              /* #FFFFFF */
+  --rgb-on-error-container: 127 29 29;      /* #7F1D1D */
+
+  /* Embedded Terminal / Mockup Fixed Tokens */
+  --terminal-canvas: #020617;
+  --terminal-canvas-alt: #090d16;
+  --terminal-border: #1e293b;
+  --telemetry-pulse: #10b981;
+  --syntax-key: #94a3b8;
+  --syntax-value: #34d399;
+  --syntax-value-mint: #6ee7b7;
+  --warning-amber: #fbbf24;
+}
+
+/* 2. Dark Mode Tokens — "Obsidian & Industrial Emerald" */
+.dark {
+  color-scheme: dark;
+
+  /* Core Brand & Accents */
+  --rgb-primary: 52 211 153;                /* #34D399 */
+  --rgb-primary-container: 16 185 129;      /* #10B981 */
+  --rgb-on-primary: 6 22 15;                /* #06160F */
+  --rgb-primary-fixed: 16 44 32;            /* #102C20 */
+  --rgb-on-primary-fixed: 52 211 153;       /* #34D399 */
+  --rgb-primary-fixed-dim: 16 185 129;      /* #10B981 */
+  --focus: #10b981;
+
+  /* Secondary & Tertiary */
+  --rgb-secondary: 148 163 184;             /* #94A3B8 */
+  --rgb-secondary-container: 28 33 40;      /* #1C2128 */
+  --rgb-tertiary: 110 231 183;              /* #6EE7B7 */
+  --rgb-tertiary-container: 16 185 129;     /* #10B981 */
+
+  /* Surfaces & Backgrounds */
+  --rgb-background: 13 17 23;               /* #0D1117 */
+  --rgb-surface: 13 17 23;                  /* #0D1117 */
+  --rgb-surface-bright: 22 27 34;           /* #161B22 */
+  --rgb-surface-dim: 13 17 23;              /* #0D1117 */
+  --rgb-surface-container-lowest: 22 27 34;     /* #161B22 */
+  --rgb-surface-container-low: 28 33 40;        /* #1C2128 */
+  --rgb-surface-container: 33 39 48;            /* #212730 */
+  --rgb-surface-container-high: 40 46 56;       /* #282E38 */
+  --rgb-surface-container-highest: 48 54 65;    /* #303641 */
+
+  /* Typography & Neutrals */
+  --rgb-on-surface: 248 250 252;            /* #F8FAFC */
+  --rgb-on-surface-variant: 148 163 184;    /* #94A3B8 */
+  --rgb-outline: 51 65 85;                  /* #334155 */
+  --rgb-outline-variant: 39 48 60;          /* #27303C */
+
+  /* Status & Feedback */
+  --rgb-error: 248 113 113;                 /* #F87171 */
+  --rgb-error-container: 69 10 10;          /* #450A0A */
+  --rgb-on-error: 13 17 23;                 /* #0D1117 */
+  --rgb-on-error-container: 254 202 202;    /* #FECACA */
+}
+
+/* Map tokens to Tailwind v4 utilities (supports opacity modifiers like /10, /30) */
+@theme inline {
+  --color-primary: rgb(var(--rgb-primary));
+  --color-primary-container: rgb(var(--rgb-primary-container));
+  --color-on-primary: rgb(var(--rgb-on-primary));
+  --color-primary-fixed: rgb(var(--rgb-primary-fixed));
+  --color-on-primary-fixed: rgb(var(--rgb-on-primary-fixed));
+  --color-primary-fixed-dim: rgb(var(--rgb-primary-fixed-dim));
+
+  --color-secondary: rgb(var(--rgb-secondary));
+  --color-secondary-container: rgb(var(--rgb-secondary-container));
+  --color-tertiary: rgb(var(--rgb-tertiary));
+  --color-tertiary-container: rgb(var(--rgb-tertiary-container));
+
+  --color-background: rgb(var(--rgb-background));
+  --color-surface: rgb(var(--rgb-surface));
+  --color-surface-bright: rgb(var(--rgb-surface-bright));
+  --color-surface-dim: rgb(var(--rgb-surface-dim));
+  --color-surface-container-lowest: rgb(var(--rgb-surface-container-lowest));
+  --color-surface-container-low: rgb(var(--rgb-surface-container-low));
+  --color-surface-container: rgb(var(--rgb-surface-container));
+  --color-surface-container-high: rgb(var(--rgb-surface-container-high));
+  --color-surface-container-highest: rgb(var(--rgb-surface-container-highest));
+
+  --color-on-surface: rgb(var(--rgb-on-surface));
+  --color-on-surface-variant: rgb(var(--rgb-on-surface-variant));
+  --color-outline: rgb(var(--rgb-outline));
+  --color-outline-variant: rgb(var(--rgb-outline-variant));
+
+  --color-error: rgb(var(--rgb-error));
+  --color-error-container: rgb(var(--rgb-error-container));
+  --color-on-error: rgb(var(--rgb-on-error));
+  --color-on-error-container: rgb(var(--rgb-on-error-container));
+
+  --color-warning-amber: var(--warning-amber);
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: rgb(var(--rgb-background));
+    color: rgb(var(--rgb-on-surface));
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
